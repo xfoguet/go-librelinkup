@@ -18,7 +18,11 @@ func main() {
 	p := os.Getenv("LLU_PASSWORD")
 
 	c := go_librelinkup.NewClient(e, p)
-
+	err := c.Login()
+	if err != nil {
+		log.Fatal(err)
+		return
+	}
 	co, err := c.GetConnections()
 	if err != nil {
 		log.Fatal(err)
@@ -26,9 +30,20 @@ func main() {
 	}
 
 	for _, conn := range co.Data {
-		fmt.Printf("connection: %s", conn)
+		fmt.Printf("Patient: %s %s id:%s\n", conn.FirstName, conn.LastName, conn.PatientID)
 	}
 
-	fmt.Println("success")
+	patientId := co.Data[0].PatientID
+
+	// get graph data
+	graph, err := c.GetCgmData(patientId)
+	if err != nil {
+		log.Fatal(err)
+		return
+	}
+
+	for _, point := range graph.Data.GraphData {
+		fmt.Printf("Time: %s, Value: %d\n", point.Timestamp, point.ValueInMgPerDl)
+	}
 
 }
