@@ -21,15 +21,8 @@ func main() {
 		log.Fatal(err)
 		return
 	}
-
-	co, err := c.GetConnections()
-	if err != nil {
-		log.Fatal(err)
-		return
-	}
-	for _, conn := range co.Data {
-		fmt.Printf("connection: %s", conn)
-	}
+	fmt.Printf("client created")
+	fmt.Printf("token: %s", c.GetToken())
 
 	fmt.Println("success")
 }
